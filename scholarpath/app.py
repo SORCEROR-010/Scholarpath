@@ -31,6 +31,13 @@ from cs50 import SQL
 
 app = Flask(__name__)
 
+@app.route("/robots.txt")
+def robots_txt():
+    return app.response_class(
+        "User-agent: *\nAllow: /\n",
+        mimetype="text/plain"
+    )
+
 import secrets
 app.secret_key = secrets.token_hex(32)
 
